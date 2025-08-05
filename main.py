@@ -4,7 +4,7 @@ import random
 import numpy as np
 import os
 import torch
-
+from collections import defaultdict, deque  # <--- 在这里添加这一行
 import constants
 from utils.helpers import collides_with_wall, pixel_to_grid, grid_to_pixel, check_collision_pacman_ghost
 from utils.a_star import a_star
@@ -22,7 +22,7 @@ pygame.init()
 
 # ----- Game Configuration -----
 TRAINING_MODE = False  # Set to True to train a new model
-TESTING_MODE = True  # Set to True to run automated testing
+TESTING_MODE = True# Set to True to run automated testing
 
 # Imitation learning settings
 IMITATION_MODE = False  # Set to True to use imitation learning model
@@ -464,6 +464,15 @@ def main():
         
         # Update game objects
         if not game_over and not game_won:
+            # ==================  ==================
+            # Check for pellet collection
+            pacman_col = int(pacman.x // constants.TILE_SIZE)
+            pacman_row = int(pacman.y // constants.TILE_SIZE)
+            if 0 <= pacman_row < constants.ROWS and 0 <= pacman_col < constants.COLS:
+                if pellet_grid[pacman_row][pacman_col]:
+                    pellet_grid[pacman_row][pacman_col] = False
+                    score += 10
+            # =================================================================
             if constants.GAME_MODE == "DQN" and pacman.dqn_model:
                 pacman.update(maze, active_ghosts, pellet_grid, score)
             elif constants.GAME_MODE == "IMITATION":
@@ -565,13 +574,7 @@ def main():
             for ghost in active_ghosts:
                 ghost.update(maze, pacman)
                 
-            # Check for pellet collection
-            pacman_col = int(pacman.x // constants.TILE_SIZE)
-            pacman_row = int(pacman.y // constants.TILE_SIZE)
-            if 0 <= pacman_row < constants.ROWS and 0 <= pacman_col < constants.COLS:
-                if pellet_grid[pacman_row][pacman_col]:
-                    pellet_grid[pacman_row][pacman_col] = False
-                    score += 10
+
 
             # Check win condition
             if all(not pellet for row in pellet_grid for pellet in row):

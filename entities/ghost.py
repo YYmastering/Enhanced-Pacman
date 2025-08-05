@@ -11,7 +11,7 @@ class Ghost:
         self.y = y
         self.radius = constants.TILE_SIZE // 2 - 2
         self.direction = pygame.Vector2(0, 0)
-        self.color = color  
+        self.color = color
         self.exited = False
         self.scatter_target = scatter_target
         self.chasing = False
@@ -26,7 +26,7 @@ class Ghost:
         else:
             self.speed = 3  # Original speed in complex maze
             self.chase_threshold = constants.CHASE_THRESHOLD
-        
+
     def update(self, maze, pacman):
 
         # 冻结逻辑：如果冻结中，则不更新位置
@@ -55,7 +55,7 @@ class Ghost:
                 ny = current_tile_y + int(d.y)
                 if 0 <= nx < constants.COLS and 0 <= ny < constants.ROWS and maze[ny][nx] == 0:
                     valid_directions.append(d)
-            
+
             if is_in_ghost_house(current_tile_x, current_tile_y) and pygame.Vector2(0, -1) in valid_directions:
                 self.direction = pygame.Vector2(0, -1)
             else:
@@ -70,7 +70,7 @@ class Ghost:
                         if d.x == reverse.x and d.y == reverse.y:
                             valid_directions.remove(d)
                             break
-                            
+
                 if valid_directions:
                     if math.hypot(center_x - pacman.x, center_y - pacman.y) < self.chase_threshold:
                         target = (pacman.x, pacman.y)
@@ -101,10 +101,10 @@ class Ghost:
                         self.direction = random.choice(valid_directions)
                     elif best_direction is not None:
                         self.direction = best_direction
-        
+
         self.x += self.direction.x * self.speed
         self.y += self.direction.y * self.speed
-        
+
         if self.x < 0:
             self.x = constants.WIDTH
         elif self.x > constants.WIDTH:
@@ -132,3 +132,5 @@ class Ghost:
 
         # --- 绘制幽灵本体 ---
         pygame.draw.circle(screen, self.color, ghost_pos, self.radius)
+
+

@@ -1,115 +1,179 @@
-# PACMAN-RL-VS-BC
+<div align="center">
 
-A Pacman game implementation that compares Reinforcement Learning (DQN) with Behavioural Cloning (Imitation Learning) approaches for game AI.
+🎮 Enhanced Pac-Man with Deep Reinforcement Learning
+A custom Pac-Man environment where a DQN agent learns to master gameplay with dynamic, score-triggered abilities.
 
-<img src="images/gameplay.png" alt="Game Screenshot" style="width:50%;">
+</div>
 
-## Project Overview
+<p align="center">
+<img src="https://img.shields.io/badge/Python-3.9+-blue.svg" alt="Python Version">
+<img src="https://img.shields.io/badge/Framework-Pygame-green.svg" alt="Framework">
+<img src="https://img.shields.io/badge/Library-PyTorch-orange.svg" alt="Library">
+<img src="https://img.shields.io/badge/RL_Library-Stable_Baselines3-yellow.svg" alt="RL Library">
+</p>
 
-This project implements a Pacman game environment where the player (Pacman) can be controlled by either:
-1. A Deep Q-Network (DQN) trained through reinforcement learning
-2. A Behavioural Cloning model trained through imitation learning
+<br>
+<p align="center">
+<img src="images/gameplay.png" alt="Game Screenshot" style="width:70%;">
+</p>
+<br>
 
-The goal is to compare the performance and learning characteristics of these two different approaches to game AI.
+🚀 Project Overview
+This project implements a custom Pac-Man environment from scratch using Pygame and integrates it with the Stable Baselines3 library to train a Deep Reinforcement Learning agent. The standard Pac-Man rules are enhanced with a "Super Mode", a powerful combination of skills that activates periodically, creating a dynamic environment where the agent's strategy must constantly adapt.
 
-## Features
+The goal is to demonstrate that through advanced feature engineering and careful reward shaping, a DQN agent can learn to master complex, non-stationary game mechanics.
 
-- Classic Pacman gameplay with ghosts and pellets
-- Two different maze configurations (Simple and Complex)
-- DQN-based reinforcement learning implementation
-- Behavioural Cloning through imitation learning
-- Expert demonstration recording and playback
-- Automated testing framework
-- Enhanced feature extraction for better learning
-- Visual rendering of the game state
+✨ Features
+Feature
 
-## Controls
+Description
 
-### Game Modes
-- `1`: Switch to HUMAN mode (manual control)
-- `2`: Switch to A_STAR mode (automatic pathfinding)
-- `3`: Switch to DQN mode (reinforcement learning)
-- `4`: Switch to IMITATION mode (behavioural cloning)
+🕹️ Classic Gameplay
 
-### Human Mode Controls
-- `↑`: Move up
-- `↓`: Move down
-- `←`: Move left
-- `→`: Move right
+Core mechanics including pellet collection and ghost evasion.
 
-### Game Management
-- `M`: Switch between Simple and Complex maze
-- `SPACE`: Restart game (when game over or won)
+🗺️ Two Maze Configurations
 
-### Demonstration Recording (when RECORD_DEMONSTRATIONS = True)
-- `R`: Start recording demonstration (in HUMAN mode)
-- `T`: Stop recording demonstration
-- `C`: Cancel current recording
-- `A`: Analyse all recorded demonstrations
+A SIMPLE 14x14 maze for rapid prototyping and a COMPLEX 28x31 maze for a harder challenge.
 
-## Project Structure
+🌟 "Super Mode"
 
-```
-PACMAN-RL-VS-BC/
-├── dqn/              # Deep Q-Network implementation
-├── imitation/        # Behavioural Cloning implementation
-├── entities/         # Game entities (Pacman, Ghosts)
+Every 200 points, Pac-Man activates Boost, Invisibility, and Ghost Freeze simultaneously.
+
+🤖 DQN Agent
+
+Implemented using the robust Stable Baselines3 library.
+
+gymnasium Custom Environment
+
+The game is wrapped in a custom environment that follows the Gymnasium (formerly OpenAI Gym) interface.
+
+🧠 Advanced Feature Engineering
+
+A 43-dimensional feature vector provides the agent with rich information, including skill timers and distinct ghost states.
+
+🏆 Tuned Reward Function
+
+A detailed reward shaping mechanism guides the agent to learn complex strategies and avoid common pitfalls.
+
+📊 TensorBoard Integration
+
+For real-time monitoring of training progress and performance metrics.
+
+🛠️ Getting Started
+Requirements
+Python 3.9+
+
+Pygame
+
+PyTorch
+
+NumPy
+
+Stable-Baselines3 (pip install stable-baselines3[extra])
+
+Gymnasium (pip install gymnasium)
+
+Pandas & Matplotlib (for result analysis)
+
+Installation & Setup
+Clone the repository:
+
+git clone <your-repo-url>
+cd Enhanced-Pacman-DQN
+
+Install dependencies:
+
+pip install pygame torch numpy "stable-baselines3[extra]" gymnasium pandas matplotlib
+
+🚀 Usage
+All primary configurations (training, testing, maze type) are managed via flags at the top of the main.py file.
+
+🧠 Training a New Model
+Open main.py and set the flags:
+
+TRAINING_MODE = True
+TESTING_MODE = False
+MAZE_TYPE = "SIMPLE"  # or "COMPLEX"
+
+Run the script from your terminal:
+
+python main.py
+
+The trained model will be saved in the outputs/models/ directory.
+
+🧪 Testing a Trained Model
+Ensure a trained model exists in outputs/models/.
+
+Open main.py and set the flags:
+
+TRAINING_MODE = False
+TESTING_MODE = True
+TEST_RENDER = True # Set to True to watch the agent play
+
+Run the script:
+
+python main.py
+
+Test results, including a CSV file and summary plots, will be saved in a new timestamped folder inside outputs/test_results/.
+
+📈 Monitoring with TensorBoard
+Launch TensorBoard from your terminal:
+
+tensorboard --logdir=./outputs/logs/tensorboard
+
+Open your web browser and navigate to http://localhost:6006.
+
+⌨️ Controls
+Key(s)
+
+Action
+
+1
+
+Switch to HUMAN mode (manual control).
+
+2
+
+Switch to A_STAR mode (A* pathfinding AI).
+
+3
+
+Switch to DQN mode (RL agent).
+
+↑↓←→
+
+Move Pac-Man in Human mode.
+
+M
+
+Switch between SIMPLE and COMPLEX maze.
+
+SPACE
+
+Restart the game after a win or loss.
+
+<details>
+<summary>📂 Click to view Project Structure</summary>
+
+Enhanced-Pacman-DQN/
+├── dqn/              # DQN implementation (environment, training, testing)
+├── entities/         # Game entities (Pacman, Ghost)
 ├── rendering/        # Game rendering utilities
-├── utils/            # Helper functions and utilities
-├── experiments/      # Experiment configurations and results
-├── outputs/          # Model outputs and saved data
-├── images/           # Screenshots and other images
+├── utils/            # Helper functions (A* pathfinding, etc.)
+├── outputs/          # Saved models, training logs, and test results
+│   ├── logs/
+│   └── models/
+├── images/           # Screenshots for README
 ├── main.py           # Main game loop and entry point
-└── constants.py      # Game constants and configurations
-```
+└── constants.py      # Game constants and maze layouts
 
-## Requirements
+</details>
 
-- Python 3.x
-- Pygame
-- PyTorch
-- NumPy
+👥 Team Members:
 
-## Usage
+Yi Yang
 
-### Running the Game
+Chenle Wang
 
-1. Clone the repository
-2. Install dependencies
-3. Run `main.py` with appropriate configuration flags
-
-### Training Modes
-
-- **DQN Training**: Set `TRAINING_MODE = True` in main.py
-- **Imitation Learning**: Set `IMITATION_MODE = True` and `TRAIN_IMITATION_MODEL = True`
-- **Expert Demonstration**: Set `RECORD_DEMONSTRATIONS = True`
-
-### Testing
-
-Set `TESTING_MODE = True` to run automated testing of the trained models.
-
-## TensorBoard Usage
-
-To monitor training progress and visualise metrics:
-
-1. Launch TensorBoard from command line:
-   ```bash
-   tensorboard --logdir=./outputs/logs/tensorboard
-   ```
-
-2. Open your web browser and go to:
-   ```
-   http://localhost:6006
-   ```
-
-## Configuration
-
-Key configuration parameters in `main.py`:
-- `TRAINING_TIMESTEPS`: Number of training steps for DQN
-- `IMITATION_EPOCHS`: Number of epochs for imitation learning
-- `MAZE_TYPE`: "SIMPLE" or "COMPLEX" maze configuration
-- `USE_ENHANCED_FEATURES`: Enable/disable enhanced feature extraction
-
-## Results
-
-The project outputs trained models and performance metrics in the `outputs/` directory.
+Kaiyue Yang

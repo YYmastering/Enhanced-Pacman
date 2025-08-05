@@ -2,8 +2,8 @@
 TILE_SIZE = 30
 CHASE_THRESHOLD = TILE_SIZE * 4
 GAME_MODE = "DQN"  # Default game mode
-# GAME_MODE = "DQN"  # Default game mode
-# GAME_MODE = "DQN"  # Default game mode
+# GAME_MODE = "HUMAN"  # Default game mode
+# GAME_MODE = "A_STAR"  # Default game mode
 
 # Complex maze layout
 COMPLEX_MAZE_LAYOUT = [

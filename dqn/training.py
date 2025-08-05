@@ -98,7 +98,7 @@ def train_dqn_model(maze, pellet_grid, timesteps=400000, force_retrain=False, lo
         target_update_interval = 1500
         net_arch = [512, 256, 128]
         weight_decay = 1e-5
-        min_training_steps = 300000
+        min_training_steps = 100000
     
     print(f"Using hyperparameters for {constants.CURRENT_MAZE_TYPE} maze")
     
@@ -184,16 +184,7 @@ def train_dqn_model(maze, pellet_grid, timesteps=400000, force_retrain=False, lo
     return model
 
 def load_dqn_model(model_path=f"./outputs/pacman_dqn_{constants.CURRENT_MAZE_TYPE.lower()}", strict=False):
-    """
-    Load pre-trained DQN model with improved error handling
-    
-    Parameters:
-        model_path: Path to saved model
-        strict: If True, raise error if model not found instead of returning None
-        
-    Returns:
-        model: Loaded DQN model or None if loading fails (in non-strict mode)
-    """
+
     # Try best model first
     best_path = model_path + "_best"
     if os.path.exists(best_path + ".zip"):
@@ -220,18 +211,7 @@ def load_dqn_model(model_path=f"./outputs/pacman_dqn_{constants.CURRENT_MAZE_TYP
         return None
 
 def evaluate_model(model, env, num_episodes=10):
-    """
-    Evaluate trained model over several episodes
-    
-    Parameters:
-        model: Trained DQN model
-        env: Environment to evaluate on
-        num_episodes: Number of episodes to evaluate
-        
-    Returns:
-        mean_reward: Mean reward over all episodes
-        std_reward: Standard deviation of rewards
-    """
+
     mean_reward, std_reward = evaluate_policy(
         model, 
         env, 
